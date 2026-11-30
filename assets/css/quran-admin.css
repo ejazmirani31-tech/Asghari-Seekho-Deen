@@ -1,0 +1,238 @@
+/* Qur'an translation audio (reader) + Qur'an admin editor. */
+
+/* ---------- reader: separate Urdu translation player ---------- */
+.ayah__tr-audio {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--ivory-2) 76%, transparent);
+}
+.ayah__tr-audio.is-playing {
+  border-color: color-mix(in srgb, var(--tertiary) 55%, var(--line));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tertiary) 12%, transparent);
+  background: color-mix(in srgb, var(--tertiary-soft) 55%, var(--paper));
+}
+.ayah__tr-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-urdu-ui);
+  font-size: 10.5px;
+  color: var(--gold-700, var(--tertiary));
+}
+.ayah__tr-audio .pill {
+  font-size: 11px;
+}
+.ayah__tr-stop { display: none; }
+.ayah__tr-audio.is-playing .ayah__tr-stop { display: inline-flex; }
+.ayah__tr-audio.is-unavailable {
+  border-style: dashed;
+  background: transparent;
+  opacity: 1;
+}
+.ayah__tr-missing {
+  margin: 0;
+  font-family: var(--font-urdu-ui);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.ayah__tr-missing-sub {
+  margin: 0;
+  font-family: var(--font-urdu);
+  font-size: 10px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.quran-ayah.is-tr-playing {
+  border-color: color-mix(in srgb, var(--tertiary) 42%, var(--line));
+}
+.quran-tr-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ivory-2);
+}
+.quran-tr-source {
+  font-family: var(--font-urdu-ui);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.quran-tr-note {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+
+/* ---------- admin editor ---------- */
+.qadmin-hero .stat__v { color: var(--gold-soft, var(--tertiary)); }
+.qadmin-savebar {
+  margin-top: 12px;
+  padding: 12px 14px;
+  position: sticky;
+  top: 8px;
+  z-index: 6;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+.qadmin-status {
+  font-family: var(--font-urdu-ui);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.qadmin-status.is-dirty { color: var(--tertiary); }
+.qadmin-status.is-saved { color: var(--primary-700, var(--primary)); }
+.qadmin-status.is-saving { color: var(--ink-2); }
+
+.qadmin-picker { margin-top: 12px; }
+.qadmin-lang { flex: none; }
+.qadmin-bulk { margin-top: 12px; }
+
+.qadmin-ayah {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 16px);
+  background: var(--paper);
+}
+.qadmin-ayah.has-audio { border-color: color-mix(in srgb, var(--tertiary) 26%, var(--line)); }
+.qadmin-ayah.is-hidden-audio { opacity: 0.75; }
+.qadmin-ayah.is-busy { opacity: 0.6; pointer-events: none; }
+.qadmin-ayah__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.qadmin-ayah__head .ayah-medallion { flex: none; }
+.qadmin-ayah__title {
+  font-family: var(--font-urdu-ui);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.qadmin-ayah__sub {
+  font-family: var(--font-ui, sans-serif);
+  font-size: 9.5px;
+  color: var(--muted);
+  direction: ltr;
+}
+.qadmin-badge {
+  display: inline-block;
+  margin-inline-start: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--tertiary-soft);
+  color: var(--tertiary);
+  font-size: 9px;
+}
+.qadmin-audio-state {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-urdu-ui);
+  font-size: 9.5px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.qadmin-audio-state.is-ready {
+  color: var(--primary-700, var(--primary));
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.qadmin-audio-state.is-hidden { color: var(--tertiary); }
+.qadmin-ayah__ar {
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ivory-2);
+  font-family: var(--font-arabic-ui);
+  font-size: 17px;
+  line-height: 2.1;
+  color: var(--ink);
+  text-align: right;
+}
+.qadmin-audio {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.qadmin-audio__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qadmin-audio__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-urdu-ui);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.qadmin-file { position: relative; overflow: hidden; cursor: pointer; }
+.qadmin-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.qadmin-url {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 8px;
+}
+.qadmin-url .admin-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  direction: ltr;
+}
+.qadmin-src {
+  margin: 6px 0 0;
+  font-size: 9px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.qadmin-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-family: var(--font-urdu);
+  font-size: 10.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+  max-width: 460px;
+}
+.qadmin-check input { margin-top: 4px; accent-color: var(--primary); }
+.qadmin-note {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--tertiary-soft);
+  color: var(--tertiary);
+  font-family: var(--font-urdu-ui);
+  font-size: 10.5px;
+}
+.qadmin-appearance { margin-top: 12px; }
+
+@media (max-width: 520px) {
+  .qadmin-savebar { top: 0; }
+  .qadmin-ayah { padding: 11px; }
+  .qadmin-url { flex-direction: column; }
+  .qadmin-ayah__ar { font-size: 15.5px; }
+  .ayah__tr-audio { padding: 9px 10px; }
+}

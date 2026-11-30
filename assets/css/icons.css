@@ -1,0 +1,160 @@
+/* ============================================================
+   ICON SYSTEM
+   One geometry, one weight, one rhythm for every icon surface.
+   Loaded last so it normalises sizing, alignment and contrast
+   over all four visual layers (app, royal, atelier, noor).
+   ============================================================ */
+
+:root {
+  --ic-stroke: 1.75;
+  --ic-xs: 14px;
+  --ic-sm: 16px;
+  --ic-md: 20px;
+  --ic-lg: 24px;
+  --ic-xl: 30px;
+}
+
+/* ---- base ---- */
+
+.ic {
+  width: var(--ic-md);
+  height: var(--ic-md);
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.18em;
+  overflow: visible;
+  stroke-width: var(--ic-stroke);
+  shape-rendering: geometricPrecision;
+  color: inherit;
+}
+
+.ic--xs { width: var(--ic-xs); height: var(--ic-xs); vertical-align: -0.16em; }
+.ic--sm { width: var(--ic-sm); height: var(--ic-sm); vertical-align: -0.2em; }
+.ic--lg { width: var(--ic-lg); height: var(--ic-lg); vertical-align: -0.24em; }
+.ic--xl { width: var(--ic-xl); height: var(--ic-xl); vertical-align: -0.26em; }
+
+/* Icons inside a fixed icon well are centred, never baseline shifted. */
+.orb > .ic,
+.rowitem__ic > .ic,
+.set-ic > .ic,
+.ish-hero__ic > .ic,
+.ish-card__ic > .ic,
+.nx-tile__ic > .ic,
+.nx-continue__ic > .ic,
+.ach__ic > .ic,
+.iconbtn > .ic,
+.tab > .ic,
+.fcard__ic > .ic,
+.qcard__ic > .ic,
+.uploader > .ic,
+.tasbeeh-tap > .ic,
+.wudu-step__art > .ic {
+  vertical-align: middle;
+  margin: 0 auto;
+}
+
+/* Flex rows line their icon and label up on one optical axis. */
+.btn,
+.chip,
+.pill,
+.badge,
+.tag,
+.nx-quick > button,
+.sidenav__link,
+.tab,
+.navitem,
+.mini-note,
+.section-kicker,
+.set-title {
+  align-items: center;
+}
+
+.btn > .ic,
+.btn--tiny > .ic { flex: none; }
+
+/* ---- prayer cards: one meaningful glyph per prayer ---- */
+
+.prayer-card__glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 6px;
+  border-radius: 8px;
+  color: var(--brand-700);
+  background: var(--brand-50);
+  vertical-align: -6px;
+}
+
+.prayer-card__glyph .ic { width: var(--ic-sm); height: var(--ic-sm); vertical-align: middle; }
+
+.prayer-card.is-active .prayer-card__glyph {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="dark"] .prayer-card__glyph {
+  color: var(--brand-300);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Royal layer drew a floating disc; the glyph now rides with the name and
+   keeps the same shape at every width. */
+.prayer-card__disc { display: none; }
+
+/* ---- admin stat: status tick instead of a text glyph ---- */
+
+.stat__v--ic { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; }
+.stat__v--ic.is-ok { color: var(--brand-700); }
+html[data-theme="dark"] .stat__v--ic.is-ok { color: var(--brand-300); }
+
+/* ---- wudu step marker ---- */
+
+.wudu-step__drop { display: grid; place-items: center; }
+.wudu-step__drop .ic { vertical-align: middle; }
+
+.wudu-hero__sub .ic { color: #f3e7cd; vertical-align: -0.22em; margin-inline: 2px; }
+
+/* ---- tasbeeh eyebrow ---- */
+
+.tasbeeh-hero__eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.tasbeeh-hero__eyebrow .ic { color: var(--gold-300); }
+
+/* ---- contrast pass ---- */
+
+/* The dark sidebar's muted icon ink was too faint at 18px. */
+.sidenav__link .ic { color: rgba(233, 223, 201, 0.72); }
+.sidenav__link:hover .ic { color: var(--gold-300); }
+.sidenav__link.is-active .ic { color: #f4e2b7; }
+html[data-theme="light"] .sidenav__link .ic { color: rgba(233, 223, 201, 0.78); }
+
+/* Empty-state glyphs stay visible without shouting. */
+.empty .ic { opacity: 0.68; }
+html[data-theme="dark"] .empty .ic { opacity: 0.8; color: var(--brand-300); }
+
+html[data-theme="dark"] .nx-tile__ic,
+html[data-theme="dark"] .nx-continue__ic,
+html[data-theme="dark"] .rowitem__ic,
+html[data-theme="dark"] .set-ic,
+html[data-theme="dark"] .ish-card__ic,
+html[data-theme="dark"] .ish-hero__ic {
+  color: color-mix(in srgb, var(--brand-300) 74%, #ffffff);
+}
+
+/* On dark hero glass the icon turns brass so it never sinks into the photo. */
+html[data-theme="dark"] .namaz-hero .section-kicker .ic,
+html[data-theme="dark"] .azkar-hero .pill .ic { color: var(--gold-300); }
+
+/* ---- responsive rhythm ---- */
+
+@media (max-width: 480px) {
+  .ic { width: 19px; height: 19px; }
+  .ic--sm { width: 15px; height: 15px; }
+  .ic--lg { width: 22px; height: 22px; }
+  .nx-tile__ic .ic { width: 20px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab .ic,
+  .tab.is-active .ic { transition: none; transform: none; }
+}

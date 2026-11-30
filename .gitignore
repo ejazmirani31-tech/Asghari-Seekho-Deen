@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.scratch/
+.env
+.freebuff/
+
+dist/
+audit-*.png
+pwa-*.png
+stitch_manifest.json

@@ -1,0 +1,128 @@
+/* Install prompt + offline indicator. Uses the app's existing tokens so it
+   belongs to the Noor design rather than looking like a browser add-on. */
+
+.pwa-install {
+  position: fixed;
+  z-index: 55;
+  inset-inline: 12px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  box-shadow: 0 24px 50px -28px rgba(11, 20, 36, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transform: translateY(14px);
+  opacity: 0;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.pwa-install[hidden] { display: none; }
+.pwa-install.is-on { opacity: 1; transform: translateY(0); }
+
+.pwa-install__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  flex: none;
+  box-shadow: 0 8px 18px -12px rgba(11, 20, 36, 0.8);
+}
+.pwa-install__body { flex: 1; min-width: 0; }
+.pwa-install__body strong {
+  display: block;
+  font-family: var(--font-urdu-ui);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.pwa-install__body span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-urdu);
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.pwa-install__go { flex: none; }
+.pwa-install__x {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+}
+.pwa-install__x:hover { background: var(--ivory-2); color: var(--ink); }
+
+.pwa-hint {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(233, 223, 201, 0.14);
+  font-family: var(--font-urdu);
+  font-size: 10px;
+  line-height: 1.9;
+  color: rgba(233, 223, 201, 0.5);
+}
+
+.net-flag {
+  position: fixed;
+  z-index: 54;
+  inset-inline-end: 12px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  color: var(--ink-2);
+  font-family: var(--font-urdu);
+  font-size: 10px;
+  box-shadow: 0 12px 26px -20px rgba(11, 20, 36, 0.6);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.net-flag.is-on { opacity: 1; transform: translateY(0); }
+.net-flag__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b4532f;
+  box-shadow: 0 0 0 3px rgba(180, 83, 47, 0.18);
+}
+
+/* Keep the two pills apart when both are on screen. */
+body:has(.pwa-install:not([hidden])) .net-flag { bottom: calc(178px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 520px) {
+  .pwa-install {
+    padding: 9px 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .pwa-install__icon { display: none; }
+  .pwa-install__body strong { font-size: 12.5px; }
+  .pwa-install__body span { font-size: 10px; line-height: 1.65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pwa-install__go { min-height: 42px; padding-inline: 14px; }
+  .pwa-install__x { width: 28px; height: 28px; }
+}
+
+@media (min-width: 1024px) {
+  .pwa-install { bottom: 24px; }
+  .net-flag { bottom: 24px; }
+  body:has(.pwa-install:not([hidden])) .net-flag { bottom: 118px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install, .net-flag { transition: none; }
+}

@@ -1,0 +1,301 @@
+/* ============================================================
+   NAMAZ LESSON — shared readability repair (all five prayers)
+   The recitation panel and Fatiha block were authored as a dark
+   mihrab but later flattened to a white card, leaving pale text
+   on a pale background. Restored as a deliberate dark panel and
+   sized for real reading. This sheet loads after the legacy
+   layers so it wins without !important.
+   ============================================================ */
+
+/* ---- step hero ---- */
+.namaz-hero { padding: 18px 18px 16px; }
+.namaz-hero__grid {
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 0;
+  max-width: 780px;
+  margin-inline: auto;
+}
+.namaz-hero__frame {
+  border-radius: 96px 96px 20px 20px;
+  border: 1px solid var(--gold-line);
+  box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.06), 0 18px 34px -26px rgba(11, 20, 36, 0.55);
+}
+.namaz-hero__info { text-align: start; }
+.namaz-hero__step {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--gold-700);
+}
+.namaz-hero__name {
+  font-family: var(--font-urdu);
+  font-size: 26px;
+  line-height: 1.95;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.namaz-hero__rule { margin: 8px 0 10px; opacity: 0.8; }
+.namaz-hero__badge { font-size: 15px; line-height: 1.6; padding: 4px 14px; }
+.namaz-hero__note {
+  font-family: var(--font-urdu);
+  font-size: 14px;
+  line-height: 2.15;
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+
+.namaz-nav {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: 14px 0 0;
+  gap: 8px;
+}
+.namaz-nav .iconbtn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 6px 14px -10px rgba(11, 20, 36, 0.45);
+}
+.namaz-nav .iconbtn:hover { border-color: var(--gold); color: var(--brand-800); }
+.namaz-nav .iconbtn:disabled { opacity: 0.42; box-shadow: none; }
+
+.namaz-beads {
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.namaz-beads button {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  cursor: pointer;
+  transition: width 0.22s ease, background 0.22s ease;
+}
+.namaz-beads button::after { content: ""; position: absolute; inset: -6px; }
+.namaz-beads button.is-done { background: color-mix(in srgb, var(--gold) 65%, transparent); }
+.namaz-beads button.is-active {
+  width: 24px;
+  background: linear-gradient(90deg, #c9a45c, #a9812f);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+/* ---- recitation / translation panel ---- */
+.tasbeeh-panel {
+  margin-top: 14px;
+  padding: 20px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(233, 223, 201, 0.18);
+  color: #f4eee1;
+  background:
+    radial-gradient(120% 90% at 88% -10%, rgba(169, 129, 47, 0.28), transparent 62%),
+    linear-gradient(165deg, #16284a 0%, #0b1424 100%);
+  box-shadow: 0 28px 55px -36px rgba(5, 12, 24, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.tasbeeh-panel::before {
+  inset: 9px;
+  border-radius: 15px;
+  border-color: rgba(233, 223, 201, 0.14);
+}
+.tasbeeh-panel .eyebrow { color: #e6cd97; }
+.tasbeeh-panel .t-xs.muted,
+.tasbeeh-panel .latin.t-xs.muted { color: rgba(233, 223, 201, 0.66); }
+.tasbeeh-panel .tag {
+  background: rgba(233, 223, 201, 0.12);
+  border: 1px solid rgba(233, 223, 201, 0.24);
+  color: #f0e6d1;
+}
+.tasbeeh-panel .lesson-arabic {
+  color: #fffaf0;
+  font-size: clamp(22px, calc(26px * var(--ar-scale)), 34px);
+  line-height: 2.45;
+  padding: 10px 0 6px;
+  text-align: center;
+  word-spacing: 0.08em;
+}
+.tasbeeh-panel .latin.t-xs.muted.center { color: rgba(233, 223, 201, 0.6); }
+
+.tasbeeh-panel .tasbeeh__row {
+  grid-template-columns: 64px minmax(0, 1fr) 30px 30px;
+  gap: 8px;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(233, 223, 201, 0.14);
+}
+.tasbeeh-panel .tasbeeh__row.is-primary {
+  background: rgba(233, 223, 201, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(233, 223, 201, 0.2);
+  border-radius: 12px;
+  padding: 10px 10px 10px 12px;
+  border-top-color: transparent;
+}
+.tasbeeh-panel .tasbeeh__lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e6cd97;
+}
+.tasbeeh-panel .tasbeeh__txt {
+  font-size: 13.5px;
+  line-height: 2.05;
+  color: #f4eee1;
+}
+.tasbeeh-panel .tasbeeh__row[data-lang="ur"] .tasbeeh__txt,
+.tasbeeh-panel .tasbeeh__row[data-lang="sr"] .tasbeeh__txt {
+  font-family: var(--font-urdu);
+  font-size: 14px;
+  line-height: 2.25;
+}
+.tasbeeh-panel .tasbeeh__row[data-lang="en"] .tasbeeh__txt {
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+.tasbeeh-panel .tasbeeh__play {
+  color: #f0e0b8;
+  background: rgba(233, 223, 201, 0.12);
+  border-color: rgba(233, 223, 201, 0.26);
+}
+.tasbeeh-panel .tasbeeh__play.is-playing { color: #101d36; background: #e6cd97; }
+
+.tasbeeh-panel .mini-note {
+  background: rgba(233, 223, 201, 0.09);
+  border: 1px solid rgba(233, 223, 201, 0.16);
+  border-inline-start: 2px solid rgba(230, 205, 151, 0.6);
+  color: #f1ead9;
+}
+.tasbeeh-panel .mini-note p {
+  color: rgba(245, 238, 225, 0.9);
+  font-family: var(--font-urdu);
+  font-size: 12.5px;
+  line-height: 2.15;
+}
+
+.tasbeeh-panel .btn--ghost {
+  color: #f1ead9;
+  border-color: rgba(233, 223, 201, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+}
+.tasbeeh-panel .btn--ghost:hover { border-color: rgba(230, 205, 151, 0.65); color: #fffaf0; }
+.tasbeeh-panel .btn--soft { color: #101d36; background: #e6cd97; border-color: transparent; }
+
+/* Urdu paragraph inside the panel (its inline cream colour reads well here) */
+.tasbeeh-panel .ur { font-family: var(--font-urdu); font-size: 12.5px; line-height: 2.3; }
+
+/* ---- complete al-Fatiha inside the panel ---- */
+.tasbeeh-panel .fatiha-block {
+  margin-top: 8px;
+  padding: 2px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tasbeeh-panel .fatiha-ayah {
+  border: 1px solid rgba(233, 223, 201, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  border-radius: 14px;
+  padding: 12px;
+}
+.tasbeeh-panel .fatiha-ayah.is-playing {
+  border-color: rgba(230, 205, 151, 0.6);
+  background: rgba(233, 223, 201, 0.1);
+}
+.tasbeeh-panel .fatiha-ayah__head { color: rgba(233, 223, 201, 0.6); }
+.tasbeeh-panel .ayah-medallion { color: #e6cd97; }
+.tasbeeh-panel .fatiha-ayah .ar {
+  color: #fffaf0;
+  font-size: calc(22px * var(--ar-scale));
+  line-height: 2.35;
+  text-align: right;
+}
+.tasbeeh-panel .fatiha-ayah__tr {
+  color: rgba(245, 238, 225, 0.88);
+  border-top: 1px dashed rgba(233, 223, 201, 0.18);
+  font-size: 12.5px;
+  line-height: 2.05;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.tasbeeh-panel .fatiha-ayah__tr[lang="ur"] { font-family: var(--font-urdu); font-size: 13px; line-height: 2.2; }
+.tasbeeh-panel .fatiha-ayah__tr[lang="en"] { font-family: var(--font-latin); }
+
+/* ---- part chips & prayer cards ---- */
+.namaz-order { gap: 6px; }
+.namaz-order .chip { font-size: 11.5px; }
+.prayer-card { min-height: 112px; }
+.prayer-card__name { font-size: 16px; }
+.prayer-card__fard,
+.prayer-card__time { font-size: 11px; color: var(--ink-2); }
+.prayer-card__extra { font-size: 11px; line-height: 1.7; color: var(--ink-2); }
+.prayer-card.is-active .prayer-card__fard,
+.prayer-card.is-active .prayer-card__time,
+.prayer-card.is-active .prayer-card__extra { color: rgba(255, 255, 255, 0.86); }
+.prayer-card.is-active .prayer-card__name { color: #fff; }
+
+@media (max-width: 520px) {
+  .namaz-hero { padding: 14px; }
+  .namaz-hero__grid { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+  .namaz-hero__name { font-size: 21px; line-height: 1.9; }
+  .namaz-hero__note { font-size: 12.5px; line-height: 2.05; }
+  .namaz-hero__badge { font-size: 13px; }
+  .namaz-nav .iconbtn { width: 40px; height: 40px; }
+  .tasbeeh-panel { padding: 16px 14px; border-radius: 18px; }
+  .tasbeeh-panel .tasbeeh__row { grid-template-columns: 54px minmax(0, 1fr) 28px 28px; }
+  .tasbeeh-panel .lesson-arabic { font-size: calc(23px * var(--ar-scale)); line-height: 2.35; }
+  .tasbeeh-panel .fatiha-ayah .ar { font-size: calc(20px * var(--ar-scale)); }
+  .prayer-card { min-height: 104px; }
+}
+
+/* Very narrow phones: give the step text the room it needs. */
+@media (max-width: 380px) {
+  .namaz-hero__grid { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+  .namaz-hero__name { font-size: 18px; line-height: 1.85; overflow-wrap: break-word; }
+  .namaz-hero__note { font-size: 12px; line-height: 2; overflow-wrap: break-word; }
+  .namaz-hero__badge { font-size: 12px; padding: 3px 10px; }
+  .namaz-hero__step { font-size: 10px; letter-spacing: 0.06em; }
+  .tasbeeh-panel { padding: 14px 12px; }
+}
+
+/* Method paragraph under the recitation */
+.tasbeeh-panel .lesson-method {
+  font-family: var(--font-urdu);
+  font-size: 12.5px;
+  line-height: 2.25;
+  margin-top: 12px;
+  color: rgba(245, 238, 225, 0.86);
+}
+.tasbeeh-panel .lesson-method__lbl {
+  color: #e6cd97;
+  font-weight: 700;
+  margin-inline-end: 4px;
+}
+
+/* Narrow screens: the translation label gets its own line, so the Urdu/English
+   text is not squeezed into a 100px column. */
+@media (max-width: 520px) {
+  .tasbeeh-panel .tasbeeh__row.is-primary {
+    grid-template-columns: minmax(0, 1fr) 30px 30px;
+    row-gap: 4px;
+  }
+  .tasbeeh-panel .tasbeeh__row.is-primary .tasbeeh__lbl { grid-column: 1 / -1; }
+}
+
+@media (max-width: 380px) {
+  .tasbeeh-panel .tasbeeh__row.is-primary { grid-template-columns: minmax(0, 1fr) 28px 28px; }
+  .tasbeeh-panel .tasbeeh__row.is-primary .tasbeeh__txt { grid-column: 1 / -1; }
+  .tasbeeh-panel .tasbeeh__row.is-primary .tasbeeh__lbl { white-space: normal; }
+}
+
+/* Solid sticky header — no content ghosts while a long lesson scrolls. */
+.appbar { background: var(--ivory); }
+html[data-theme="dark"] .appbar { background: var(--ivory); }
